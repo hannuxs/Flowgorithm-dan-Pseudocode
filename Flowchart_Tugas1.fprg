@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<flowgorithm fileversion="4.2">
+    <attributes>
+        <attribute name="name" value="Flowchart_Tugas1"/>
+        <attribute name="authors" value="USER"/>
+        <attribute name="about" value=""/>
+        <attribute name="saved" value="2026-05-03 01:20:40 AM"/>
+        <attribute name="created" value="VVNFUjtERVNLVE9QLVNCRERQS1Y7MjAyNi0wNS0wMzsxMjoyMDoxNiBBTTsyNjg3"/>
+        <attribute name="edited" value="VVNFUjtERVNLVE9QLVNCRERQS1Y7MjAyNi0wNS0wMzswMToyMDo0MCBBTTsxOzI3OTA="/>
+    </attributes>
+    <function name="Main" type="None" variable="">
+        <parameters/>
+        <body>
+            <declare name="GajiPokok" type="Integer" array="False" size=""/>
+            <declare name="Golongan" type="String" array="False" size=""/>
+            <declare name="JamLembur" type="Integer" array="False" size=""/>
+            <declare name="GajiLembur" type="Integer" array="False" size=""/>
+            <output expression="&quot;Silahkan Input Golongan Anda&quot;" newline="True"/>
+            <input variable="Golongan"/>
+            <if expression="Golongan = &quot;A&quot;">
+                <then>
+                    <assign variable="GajiPokok" expression="5000000"/>
+                </then>
+                <else>
+                    <if expression="Golongan = &quot;B&quot;">
+                        <then>
+                            <assign variable="GajiPokok" expression="6500000"/>
+                        </then>
+                        <else>
+                            <if expression="Golongan = &quot;C&quot;">
+                                <then>
+                                    <assign variable="GajiPokok" expression="9500000"/>
+                                </then>
+                                <else>
+                                    <output expression="&quot;Anda Bukan Golongan A,B,C&quot;" newline="True"/>
+                                    <call expression="Main"/>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+            <output expression="&quot;Silahkan Input Jam Lembur Anda&quot;" newline="True"/>
+            <input variable="JamLembur"/>
+            <if expression="JamLembur = 0">
+                <then>
+                    <assign variable="GajiLembur" expression="0"/>
+                </then>
+                <else>
+                    <if expression="JamLembur = 1">
+                        <then>
+                            <assign variable="GajiLembur" expression="(30 / 100) * GajiPokok"/>
+                        </then>
+                        <else>
+                            <if expression="JamLembur = 2">
+                                <then>
+                                    <assign variable="GajiLembur" expression="(32 / 100) * GajiPokok"/>
+                                </then>
+                                <else>
+                                    <if expression="JamLembur = 3">
+                                        <then>
+                                            <assign variable="GajiLembur" expression="(34 / 100) * GajiPokok"/>
+                                        </then>
+                                        <else>
+                                            <if expression="JamLembur = 4">
+                                                <then>
+                                                    <assign variable="GajiLembur" expression="(36 / 100) * GajiPokok"/>
+                                                </then>
+                                                <else>
+                                                    <assign variable="GajiLembur" expression="(38 / 100) * GajiPokok"/>
+                                                </else>
+                                            </if>
+                                        </else>
+                                    </if>
+                                </else>
+                            </if>
+                        </else>
+                    </if>
+                </else>
+            </if>
+            <declare name="Penghasilan" type="Integer" array="False" size=""/>
+            <declare name="GajiGolongan" type="Integer" array="False" size=""/>
+            <assign variable="GajiGolongan" expression="GajiPokok"/>
+            <assign variable="Penghasilan" expression="GajiGolongan + GajiLembur"/>
+            <output expression="&quot;Penghasilan Anda: Rp&quot; &amp; toString(Penghasilan)" newline="True"/>
+        </body>
+    </function>
+</flowgorithm>
